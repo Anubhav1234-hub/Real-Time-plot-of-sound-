@@ -1,0 +1,32 @@
+code:-
+#define REC 8
+#define PLAY 9
+#define AUDIO_PIN A0
+
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(REC, OUTPUT);
+  pinMode(PLAY, OUTPUT);
+
+  digitalWrite(REC, LOW);
+  digitalWrite(PLAY, LOW);
+
+  delay(2000);
+
+  // Record for 4 seconds
+  digitalWrite(REC, HIGH);
+  delay(4000);
+  digitalWrite(REC, LOW);
+
+  delay(1000);
+
+  // Start playback
+  digitalWrite(PLAY, HIGH);
+}
+
+void loop() {
+  int audioValue = analogRead(AUDIO_PIN);
+  Serial.println(audioValue);
+  delayMicroseconds(200);   // ~5 kHz sampling
+}
