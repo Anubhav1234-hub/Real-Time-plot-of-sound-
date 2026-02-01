@@ -1,0 +1,7 @@
+Hardware Connection:-
+Pin(Arduino Uno)   and     Microphone(ISD1820)
+VCC:-	5V
+GND:-	GND
+FT:-	A0 ✅
+REC:-	D8
+PLAYE:-	D9
